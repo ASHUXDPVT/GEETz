@@ -5,6 +5,7 @@ GEETz is a Spotify-inspired responsive music streaming web application built usi
 ---
 
 ## 🚀 Live Demo
+https://gee-tz.vercel.app/
 
 ---
 
