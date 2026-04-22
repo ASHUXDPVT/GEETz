@@ -19,7 +19,7 @@ export default function Discover() {
       setError("");
 
       const res = await fetch(
-        `http://localhost:5000/api/search?q=${searchTerm}`
+        `https://geetz-backend.onrender.com/api/search?q=${searchTerm}`
       );
 
       const data = await res.json();
@@ -34,7 +34,7 @@ export default function Discover() {
       }));
 
       setSongs(formatted);
-    } catch {
+    } catch (err) {
       setError("Failed to load songs.");
     } finally {
       setLoading(false);

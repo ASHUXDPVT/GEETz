@@ -13,18 +13,23 @@ export default function TopPlay() {
   useEffect(() => {
     async function loadSongs() {
       const res = await fetch(
-        "http://localhost:5000/api/search?q=top hits"
+        "https://geetz-backend.onrender.com/api/search?q=top hits"
       );
 
       const data = await res.json();
 
-      const formatted = data.results.slice(0, 10).map((item) => ({
-        id: item.trackId,
-        title: item.trackName,
-        artist: item.artistName,
-        cover: item.artworkUrl100.replace("100x100", "500x500"),
-        audio: item.previewUrl,
-      }));
+      const formatted = data.results
+        .slice(0, 10)
+        .map((item) => ({
+          id: item.trackId,
+          title: item.trackName,
+          artist: item.artistName,
+          cover: item.artworkUrl100.replace(
+            "100x100",
+            "500x500"
+          ),
+          audio: item.previewUrl,
+        }));
 
       setSongs(formatted);
     }
